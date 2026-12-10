@@ -1,8 +1,9 @@
 /* 全局样式：小程序无 #app 容器概念，全局基础样式写在 page 级 */
 page {
-  background-color: #fff0f3;
+  // 全局页面底色：极浅灰衬托白色卡片（变量来自全局注入的色板）
+  background-color: $bg-page;
   font-family:
     -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
     sans-serif;
-  color: #333333;
+  color: $text-1;
 }

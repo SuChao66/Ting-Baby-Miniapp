@@ -35,6 +35,12 @@ export default defineConfig<"webpack5">(async (merge, { mode }) => {
     },
     framework: "react",
     compiler: "webpack5",
+    // sass 全局注入：所有 scss 编译前先引入色板，页面直接用 $brand 等变量
+    sass: {
+      resource: [
+        path.resolve(__dirname, "..", "src/styles/variables.scss"),
+      ],
+    },
     // 持久化缓存：watch 增量编译提速（配合开发者工具热重载实现准 HMR 体验）
     cache: {
       enable: true,

@@ -16,30 +16,27 @@
   gap: 12px;
   width: 100%;
   height: 100%;
-  padding: 32px 24px;
-  box-sizing: border-box;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(255, 143, 163, 0.16);
 
   .title {
     font-size: 20px;
     font-weight: 600;
-    color: #ff8fa3;
+    color: $brand;
   }
 
   .desc {
     font-size: 14px;
-    color: #333333;
+    color: $text-1;
   }
 
   .btn {
     width: 100%;
     margin-top: 8px;
-    background: #ff8fa3;
+    background: $brand;
     color: #ffffff;
     font-size: 16px;
+    font-weight: 600;
     border-radius: 999px;
+    box-shadow: $shadow; // 品牌阴影：按钮在页面底上轻轻浮起
 
     // 小程序 Button 自带一圈边框画在伪元素上，得专门抹掉
     &::after {

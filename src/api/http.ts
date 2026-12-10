@@ -69,8 +69,8 @@ async function request<T>(options: RequestOptions): Promise<T> {
       data: options.data,
       header: {
         "Content-Type": "application/json",
-        // Bearer 头：后端 AuthInterceptor 只认这个
-        ...(token ? { AuthInterceptor: `Bearer ${token}` } : {}),
+        // Bearer 头：后端 Authorization 只认这个
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
   } catch (error) {

@@ -23,7 +23,8 @@ export default {
   ],
   tabBar: {
     color: "#999999",
-    selectedColor: "#ff8fa3",
+    // 品牌主色，与色板 src/styles/variables.scss 的 $brand 一致（纯对象文件吃不到 scss 变量）
+    selectedColor: "#8070F4",
     backgroundColor: "#ffffff",
     borderStyle: "black",
     list: [
@@ -42,9 +43,12 @@ export default {
     ],
   },
   window: {
+    // 导航栏/下拉背板对齐全局页面底色 $bg-page=#f1ebff（纯对象文件吃不到 scss 变量）
+    backgroundColor: "#f1ebff",
     backgroundTextStyle: "light",
-    navigationBarBackgroundColor: "#fff0f3",
+    backgroundColorTop: "#f1ebff",
+    navigationBarBackgroundColor: "#f1ebff",
     navigationBarTitleText: "汀宝宝记忆",
-    navigationBarTextStyle: "black",
+    navigationBarTextStyle: "black", // 标题颜色：white / black
   },
 };
