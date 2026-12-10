@@ -7,3 +7,5 @@ dist/
 
 # 微信开发者工具个人配置
 project.private.config.json
+
+docs/*

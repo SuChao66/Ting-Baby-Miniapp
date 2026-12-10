@@ -1,9 +1,13 @@
 import type { PropsWithChildren } from "react";
 import { useLaunch } from "@tarojs/taro";
 import "./app.scss";
+// 导入store
+import { useUserStore } from "@/stores";
 
 function App({ children }: PropsWithChildren) {
   useLaunch(() => {
+    // 冷启动第一件事：把登录态支起来
+    useUserStore.getState().bootstrap();
     console.log("App launched.");
   });
 

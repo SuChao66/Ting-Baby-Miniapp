@@ -16,8 +16,8 @@
  */
 export default {
   pages: [
-    "pages/home/index",
     "pages/login/index",
+    "pages/home/index",
     "pages/ai/index",
     "pages/mine/index",
   ],
