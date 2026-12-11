@@ -1,3 +1,3 @@
 export default {
-  navigationBarTitleText: 'AI 咨询',
+  navigationBarTitleText: "贴心管家",
 };

@@ -30,15 +30,15 @@ export default {
     list: [
       {
         pagePath: "pages/home/index",
-        text: "首页",
-      },
-      {
-        pagePath: "pages/ai/index",
-        text: "AI",
+        text: "成长记录",
+        iconPath: "assets/images/tabbar/home.png",
+        selectedIconPath: "assets/images/tabbar/home-active.png",
       },
       {
         pagePath: "pages/mine/index",
         text: "我的",
+        iconPath: "assets/images/tabbar/mine.png",
+        selectedIconPath: "assets/images/tabbar/mine-active.png",
       },
     ],
   },
