@@ -1,11 +1,61 @@
 import Taro from "@tarojs/taro";
 import { create } from "zustand";
 // 导入接口
-import { getMeApi, logoutApi, wxLoginApi } from "@/api/module/user";
+import {
+  getMeApi,
+  logoutApi,
+  passwordLoginApi,
+  wxLoginApi,
+  setPasswordApi,
+  changePasswordApi,
+} from "@/api/module/user";
 // 导入常量
-import { TOKEN_KEY, USER_KEY } from "@/enums";
+import { TOKEN_KEY, USER_KEY, PASSWORD_REGEX } from "@/enums";
 // 导入类型
 import type { UserState } from "@/stores/types";
+import type {
+  PasswordLoginParams,
+  SetPasswordParams,
+  ChangePasswordParams,
+  LoginResult,
+} from "@/types/user";
+// 导入工具函数
+import { encrypt } from "@/utils";
+
+// 统一轻提示
+const toast = (title: string) => {
+  Taro.showToast({ title, icon: "none" });
+};
+
+// 密码校验：非空 → 强度 → 两次一致
+const checkNewPassword = (
+  password: string,
+  confirmPassword: string,
+): boolean => {
+  if (!password) {
+    toast("请输入密码");
+    return false;
+  }
+  if (!confirmPassword) {
+    toast("请输入确认密码");
+    return false;
+  }
+  if (!PASSWORD_REGEX.test(password)) {
+    toast("密码至少6位，需包含大小写字母、数字和特殊字符");
+    return false;
+  }
+  if (password !== confirmPassword) {
+    toast("两次输入的密码不一致");
+    return false;
+  }
+  return true;
+};
+
+// 统一更新Token，user和userInfo
+const updateTokenAndUserInfo = (result: LoginResult) => {
+  Taro.setStorageSync(TOKEN_KEY, result?.token);
+  Taro.setStorageSync(USER_KEY, result?.user);
+};
 
 export const useUserStore = create<UserState>()((set, get) => ({
   token: (Taro.getStorageSync(TOKEN_KEY) as string) || null,
@@ -19,6 +69,14 @@ export const useUserStore = create<UserState>()((set, get) => ({
       await get().wxLogin();
       return;
     }
+    // 如果token存在，需要获取用户信息
+    await get().getMe();
+  },
+
+  /**
+   * 获取用户信息
+   */
+  getMe: async () => {
     // 如果token存在，需要获取用户信息
     try {
       const user = await getMeApi();
@@ -40,8 +98,7 @@ export const useUserStore = create<UserState>()((set, get) => ({
       // 2.拿code登录
       const result = await wxLoginApi(code);
       // 3.拿到token和用户信息
-      Taro.setStorageSync(TOKEN_KEY, result?.token);
-      Taro.setStorageSync(USER_KEY, result?.user);
+      updateTokenAndUserInfo(result);
       set({ token: result?.token, userInfo: result?.user });
       // 4.提示
       if (result?.isNewUser) {
@@ -70,5 +127,89 @@ export const useUserStore = create<UserState>()((set, get) => ({
     set({ token: null, userInfo: null });
     // 跳转回登录页
     Taro.reLaunch({ url: "/pages/login/index" });
+  },
+
+  /**
+   * 用户名密码登录
+   */
+  passwordLogin: async (params: PasswordLoginParams) => {
+    if (!params.username) {
+      toast("请输入用户名");
+      return false;
+    }
+    if (!params.password) {
+      toast("请输入密码");
+      return false;
+    }
+    try {
+      const { username, password } = params;
+      const result = await passwordLoginApi({
+        username,
+        password: encrypt(password),
+      });
+      updateTokenAndUserInfo(result);
+      set({ token: result?.token, userInfo: result?.user });
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  /**
+   * 设置密码
+   */
+  setPassword: async (params: SetPasswordParams) => {
+    if (!params.username) {
+      toast("请输入用户名");
+      return false;
+    }
+    if (!checkNewPassword(params?.password, params?.confirmPassword)) {
+      return false;
+    }
+    try {
+      const { username, password, confirmPassword } = params;
+      await setPasswordApi({
+        username,
+        password: encrypt(password),
+        confirmPassword: encrypt(confirmPassword),
+      });
+      Taro.showToast({ title: "设置成功", icon: "success" });
+
+      // 重新获取用户信息
+      await get().getMe();
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  /**
+   * 修改密码
+   */
+  changePassword: async (params: ChangePasswordParams) => {
+    if (!params.oldPassword) {
+      toast("请输入原密码");
+      return false;
+    }
+    if (!checkNewPassword(params?.newPassword, params?.confirmPassword)) {
+      return false;
+    }
+    try {
+      const { oldPassword, newPassword, confirmPassword } = params;
+      const result = await changePasswordApi({
+        oldPassword: encrypt(oldPassword),
+        newPassword: encrypt(newPassword),
+        confirmPassword: encrypt(confirmPassword),
+      });
+      // 关键：passwordVersion+1 让旧 token 立刻全端作废，
+      // 必须用返回的新 token 覆盖手里的，否则下一个请求就 401 了
+      updateTokenAndUserInfo(result);
+      set({ token: result?.token, userInfo: result?.user });
+      Taro.showToast({ title: "修改成功", icon: "success" });
+
+      return true;
+    } catch {
+      return false;
+    }
   },
 }));

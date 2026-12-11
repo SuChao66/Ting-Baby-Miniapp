@@ -1,5 +1,10 @@
 // 导入类型
-import type { UserInfo } from "@/types/user";
+import type {
+  ChangePasswordParams,
+  PasswordLoginParams,
+  SetPasswordParams,
+  UserInfo,
+} from "@/types/user";
 
 /** 用户模块的状态 */
 export interface UserState {
@@ -13,4 +18,12 @@ export interface UserState {
   wxLogin: () => Promise<boolean>;
   /** 退出登录：后端作废 token，本地无论如何清干净 */
   logout: () => Promise<void>;
+  /** 获取用户信息 */
+  getMe: () => Promise<void>;
+  /** 账号密码登录 */
+  passwordLogin: (params: PasswordLoginParams) => Promise<boolean>;
+  /** 设置密码 */
+  setPassword: (params: SetPasswordParams) => Promise<boolean>;
+  /** 修改密码 */
+  changePassword: (params: ChangePasswordParams) => Promise<boolean>;
 }

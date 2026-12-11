@@ -13,3 +13,10 @@ export const STATUS_CODE = {
   NOT_FOUND: 404, // 找不到资源
   SERVER_ERROR: 500, // 服务端错误
 };
+
+/**
+ * 密码强度：至少6位，需包含大小写字母、数字和特殊字符。
+ * 与后端 PASSWORD_PATTERN、H5 PASSWORD_REGEX 一字不差
+ */
+export const PASSWORD_REGEX =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?`~]).{6,}$/;

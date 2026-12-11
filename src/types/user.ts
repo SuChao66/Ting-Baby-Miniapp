@@ -27,3 +27,23 @@ export interface LoginResult {
   /** 用户信息 */
   user: UserInfo;
 }
+
+/** 账号密码登录入参（对齐后端 PasswordLoginParam）：password 传 AES 密文 */
+export interface PasswordLoginParams {
+  username: string;
+  password: string;
+}
+
+/** 首次设置用户名和密码入参（对齐后端 SetPasswordParam）：两个密码字段都是 AES 密文 */
+export interface SetPasswordParams {
+  username: string;
+  password: string;
+  confirmPassword: string;
+}
+
+/** 修改密码入参（对齐后端 ChangePasswordParam）：三个字段都是 AES 密文 */
+export interface ChangePasswordParams {
+  oldPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}

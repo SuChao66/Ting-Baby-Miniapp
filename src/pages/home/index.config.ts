@@ -1,3 +1,3 @@
 export default {
-  navigationBarTitleText: "汀宝宝",
+  navigationBarTitleText: "成长记录",
 };

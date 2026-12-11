@@ -1,33 +1,141 @@
 .page {
-  display: flex;
-  justify-content: center;
-  padding: 32px 16px;
-}
-
-.card {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+// 用户信息卡：渐变紫横排，头像白圈浮左（照片是主角前先给账号一个"名片"底）
+.user-card {
+  display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 32px 24px;
-  background: $bg-card;
+  gap: 16px;
+  padding: 24px 20px;
+  background: $brand;
   border-radius: 16px;
   box-shadow: $shadow;
+  margin-bottom: 12px;
 
-  .title {
-    font-size: 20px;
+  .avatar {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.9); // 白描边圈：渐变底上托出头像
+    box-sizing: border-box;
+
+    &-placeholder {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.25); // 渐变紫上的磨砂白占位
+    }
+
+    &-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nickname {
+    font-size: 18px;
     font-weight: 600;
-    color: $brand;
+    color: #ffffff;
   }
 
-  .desc {
-    font-size: 15px;
-    color: $text-1;
-  }
-
-  .hint {
+  .since {
     font-size: 12px;
-    color: $text-3;
+    color: rgba(255, 255, 255, 0.75);
+  }
+}
+
+// 菜单分组容器：背景/阴影/圆角都在这一层，行只负责排内容
+// 关键：border-radius 只裁容器自己的背景，裁不到子元素——
+// 必须 overflow:hidden 把超出圆角范围的子内容剪掉，圆角才看得见
+.menus {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: $shadow;
+  background-color: $bg-card;
+
+  .menu-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+
+    // 行与行之间的细分隔线（最后一行不加，避免贴着圆角）
+    &:not(:last-child) {
+      border-bottom: 1px solid $line;
+    }
+
+    .icon-tile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      background: $brand-light;
+      border-radius: 10px;
+    }
+
+    .tile-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cell-title {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 500;
+      color: $text-2;
+    }
+
+    .arrow {
+      font-size: 18px;
+      color: #cccccc;
+    }
+  }
+}
+
+// 退出登录：白底红字 + 图标
+.logout-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 0;
+  background: $bg-card;
+  border-radius: 999px;
+  box-shadow: $shadow;
+
+  &::after {
+    border: none;
+  }
+
+  .logout-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logout-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .logout-text {
+    font-size: 16px;
+    color: $danger;
   }
 }
