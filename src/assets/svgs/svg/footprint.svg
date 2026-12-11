@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 白色萌系宝宝脚印：掌垫+四趾，右倾 12°（设计源文件，渲染走同目录 index.ts 注册表） -->
+  <g fill="#ffffff" transform="rotate(-12 50 50)">
+    <ellipse cx="46" cy="63" rx="24" ry="28"/>
+    <ellipse cx="66" cy="34" rx="10.5" ry="13"/>
+    <ellipse cx="48" cy="26" rx="8" ry="9.5"/>
+    <ellipse cx="33" cy="29" rx="7" ry="8.5"/>
+    <ellipse cx="21" cy="37" rx="6" ry="7"/>
+  </g>
+</svg>

@@ -1,10 +1,13 @@
+import Taro from "@tarojs/taro";
 import { useState } from "react";
 // 导入组件
 import { View, Text, Button } from "@tarojs/components";
 // 导入store
 import { useUserStore } from "@/stores";
+// 导入样式
 import "./index.scss";
-import Taro from "@tarojs/taro";
+// 导入组件（SVG 图标组件 + 注册表统一走 @/components 聚合出口）
+import { SvgIcon, footprintSvg } from "@/components";
 
 export default function Login() {
   const wxLogin = useUserStore((state) => state.wxLogin);
@@ -25,6 +28,9 @@ export default function Login() {
   return (
     <View className="page">
       <View className="card">
+        <View className="logo">
+          <SvgIcon svg={footprintSvg} className="logo-foot" color="#ffffff" />
+        </View>
         <Text className="title">汀宝宝记忆</Text>
         <Text className="desc">记录宝宝的每一个成长瞬间</Text>
         <Button

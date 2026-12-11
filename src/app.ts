@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from "react";
 import { useLaunch } from "@tarojs/taro";
+// 导入样式
 import "./app.scss";
 // 导入store
 import { useUserStore } from "@/stores";

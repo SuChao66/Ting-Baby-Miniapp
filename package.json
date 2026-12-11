@@ -5,7 +5,8 @@
   "description": "汀宝宝记忆 · 微信小程序（Taro 4.3.2 + React 18）",
   "scripts": {
     "dev:weapp": "npm run build:weapp -- --watch",
-    "build:weapp": "taro build --type weapp",
+    "build:weapp": "npm run icons && taro build --type weapp",
+    "icons": "node scripts/generate-svgs.js",
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,tsx,scss}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,scss}\""

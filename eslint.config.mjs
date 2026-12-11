@@ -33,6 +33,8 @@ export default defineConfig([
       "@typescript-eslint/no-explicit-any": "off",
       // Taro 官方模板在 global.d.ts 用 triple-slash 引用小程序 shims 类型，保留该写法
       "@typescript-eslint/triple-slash-reference": "off",
+      "@typescript-eslint/no-require-imports": "off",
+      "no-undef": "off",
     },
   },
 ]);
