@@ -51,7 +51,7 @@ const redirectToLogin = () => {
 // 请求选项
 interface RequestOptions {
   url: string;
-  method: "GET" | "POST";
+  method: "GET" | "POST" | "PUT" | "DELETE";
   data?: unknown;
 }
 
@@ -116,5 +116,11 @@ export const http = {
   },
   post<T>(url: string, data?: unknown): Promise<T> {
     return request<T>({ url, method: "POST", data });
+  },
+  put<T>(url: string, data?: unknown): Promise<T> {
+    return request<T>({ url, method: "PUT", data });
+  },
+  delete<T>(url: string, data?: unknown): Promise<T> {
+    return request<T>({ url, method: "DELETE", data });
   },
 };

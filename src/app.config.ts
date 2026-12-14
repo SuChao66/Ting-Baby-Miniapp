@@ -14,6 +14,8 @@ export default {
     "pages/home/index",
     "pages/mine/index",
     "pages/mine/modules/password/index",
+    "pages/mine/modules/userManager/index",
+    "pages/mine/modules/babyManager/index",
     "pages/ai/index",
   ],
   entryPagePath: "pages/home/index",

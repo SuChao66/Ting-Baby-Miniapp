@@ -1,0 +1,156 @@
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  background: $bg-card;
+  border-radius: 16px;
+  box-shadow: $shadow;
+
+  // 头像区：chooseAvatar 按钮要去掉小程序默认样式，整块变透明可点
+  .avatar-btn {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    line-height: normal;
+
+    &::after {
+      border: none;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: $bg-input;
+      }
+
+      // 没头像时：昵称首字占位（与 mine 页同款思路）
+      .avatar-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .avatar-placeholder-text {
+          font-size: 32px;
+          font-weight: 600;
+          color: $brand;
+        }
+      }
+
+      .avatar-tip {
+        font-size: 12px;
+        color: $text-3;
+      }
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .label {
+      font-size: 14px;
+      color: $text-1;
+    }
+
+    .input {
+      height: 40px;
+      padding: 0 12px;
+      background: $bg-input;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    // 性别 chip：选中走 $brand-light 浅紫底 + 主色字（tag/选中场景专用，主按钮仍用实色紫）
+    .chips {
+      display: flex;
+      gap: 12px;
+
+      .chip {
+        flex: 1;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: $bg-input;
+        border-radius: 8px;
+
+        .chip-text {
+          font-size: 14px;
+          color: $text-2;
+        }
+      }
+
+      .chip-active {
+        background: $brand-light;
+
+        .chip-text {
+          color: $brand;
+          font-weight: 600;
+        }
+      }
+    }
+
+    // 生日：Picker 本体是隐形壳，包一层假输入框样式
+    .picker {
+      height: 40px;
+      padding: 0 12px;
+      background: $bg-input;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .picker-value {
+        font-size: 14px;
+        color: $text-1;
+      }
+
+      .picker-placeholder {
+        font-size: 14px;
+        color: $text-3;
+      }
+
+      .arrow {
+        font-size: 16px;
+        color: $text-3;
+      }
+    }
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 8px;
+    background: $brand;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 999px;
+    box-shadow: $shadow; // 品牌阴影：按钮在页面底上轻轻浮起
+
+    &::after {
+      border: none;
+    }
+  }
+}

@@ -6,6 +6,7 @@ import type {
   PasswordLoginParams,
   SetPasswordParams,
   ChangePasswordParams,
+  UpdateProfileParams,
 } from "@/types/user";
 
 /** 微信登录：wx.login 的 code 换 token + 用户信息（新用户后端自动建号） */
@@ -40,4 +41,11 @@ export function changePasswordApi(
   params: ChangePasswordParams,
 ): Promise<LoginResult> {
   return http.post<LoginResult>("/api/v1/user/change-password", params);
+}
+
+/** 更新用户信息 */
+export function updateProfileApi(
+  params: UpdateProfileParams,
+): Promise<UserInfo> {
+  return http.put<UserInfo>("/api/v1/user/profile", params);
 }

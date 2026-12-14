@@ -47,3 +47,15 @@ export interface ChangePasswordParams {
   newPassword: string;
   confirmPassword: string;
 }
+
+/** 更新个人资料入参 */
+export interface UpdateProfileParams {
+  /** 昵称：必填，trim 后 1-20 字，前后端都校验 */
+  nickname: string;
+  /** 性别：0 女 1 男，没选传 null */
+  gender: number | null;
+  /** 生日：yyyy-MM-dd，没选传 null */
+  birthday: string | null;
+  /** 头像 URL */
+  avatarUrl?: string;
+}

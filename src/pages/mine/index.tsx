@@ -24,9 +24,14 @@ export default function Mine() {
     Taro.navigateTo({ url: "/pages/mine/modules/password/index" });
   };
 
-  // 占位入口：对应模块还没做，先给提示避免"点了没反应"
-  const comingSoon = (title: string) => () => {
-    Taro.showToast({ title, icon: "none" });
+  // 跳转至用户管理页面
+  const goUserManager = () => {
+    Taro.navigateTo({ url: "/pages/mine/modules/userManager/index" });
+  };
+
+  // 跳转至用户管理页面
+  const goBabyManager = () => {
+    Taro.navigateTo({ url: "/pages/mine/modules/babyManager/index" });
   };
 
   // 退出登录 (二次确认)
@@ -48,12 +53,12 @@ export default function Mine() {
     {
       icon: userSvg,
       title: "我的信息",
-      onClick: comingSoon("资料完善即将上线"),
+      onClick: goUserManager,
     },
     {
       icon: babySvg,
       title: "宝宝管理",
-      onClick: comingSoon("宝宝管理即将上线"),
+      onClick: goBabyManager,
     },
     {
       icon: lockSvg,
@@ -64,7 +69,7 @@ export default function Mine() {
 
   return (
     <View className="page">
-      {/* 用户信息卡：渐变紫横排（头像白圈 + 昵称 + 加入时间） */}
+      {/* 用户信息卡：浅紫渐变横排（头像白圈 + 昵称 + 加入时间） */}
       <View className="user-card">
         {userInfo?.avatarUrl ? (
           <Image className="avatar" src={userInfo.avatarUrl} />

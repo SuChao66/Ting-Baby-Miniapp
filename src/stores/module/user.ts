@@ -8,6 +8,7 @@ import {
   wxLoginApi,
   setPasswordApi,
   changePasswordApi,
+  updateProfileApi,
 } from "@/api/module/user";
 // 导入常量
 import { TOKEN_KEY, USER_KEY, PASSWORD_REGEX } from "@/enums";
@@ -18,6 +19,7 @@ import type {
   SetPasswordParams,
   ChangePasswordParams,
   LoginResult,
+  UpdateProfileParams,
 } from "@/types/user";
 // 导入工具函数
 import { encrypt } from "@/utils";
@@ -207,6 +209,34 @@ export const useUserStore = create<UserState>()((set, get) => ({
       set({ token: result?.token, userInfo: result?.user });
       Taro.showToast({ title: "修改成功", icon: "success" });
 
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  /**
+   * 更新用户信息
+   */
+  updateProfile: async (params: UpdateProfileParams) => {
+    // 昵称校验：trim 后必填、最长 20 字（与后端合同一致）
+    const nickname = params.nickname.trim();
+    if (!nickname) {
+      toast("请输入昵称");
+      return false;
+    }
+    if (nickname.length > 20) {
+      toast("昵称最多20个字");
+      return false;
+    }
+    try {
+      const user = await updateProfileApi({
+        ...params,
+        nickname,
+      });
+      set({ userInfo: user });
+      Taro.setStorageSync(USER_KEY, user);
+      Taro.showToast({ title: "保存成功", icon: "success" });
       return true;
     } catch {
       return false;

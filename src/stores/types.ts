@@ -3,6 +3,7 @@ import type {
   ChangePasswordParams,
   PasswordLoginParams,
   SetPasswordParams,
+  UpdateProfileParams,
   UserInfo,
 } from "@/types/user";
 
@@ -26,4 +27,6 @@ export interface UserState {
   setPassword: (params: SetPasswordParams) => Promise<boolean>;
   /** 修改密码 */
   changePassword: (params: ChangePasswordParams) => Promise<boolean>;
+  /** 更新个人资料（昵称/性别/生日 */
+  updateProfile: (params: UpdateProfileParams) => Promise<boolean>;
 }
